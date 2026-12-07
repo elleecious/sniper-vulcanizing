@@ -65,3 +65,15 @@ body.lock{overflow:hidden}
 .equip i{font-size:2.5rem;color:var(--red)}
 .equip h3{font:700 1.6rem/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:1rem}
 .equip p{margin-top:.5rem;color:#A7A7A7}
+/* ---- about carousel ---- */
+.about-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.about-track::-webkit-scrollbar{display:none}
+.about-slide{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:start}
+.about-slide img{width:100%;height:100%;object-fit:cover}
+.about-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:2.75rem;height:2.75rem;display:grid;place-items:center;background:rgba(17,17,17,.7);color:#fff;transition:background .2s}
+.about-nav:hover{background:var(--red)}
+.about-prev{left:.5rem}.about-next{right:.5rem}
+.about-dots{position:absolute;right:.75rem;bottom:.75rem;z-index:10;display:flex;gap:.25rem}
+.about-dot{width:1.5rem;height:1.5rem;display:grid;place-items:center}
+.about-dot::after{content:"";width:.6rem;height:.6rem;border-radius:50%;background:rgba(255,255,255,.5);transition:background .2s,transform .2s}
+.about-dot.on::after{background:var(--red);transform:scale(1.3)}
