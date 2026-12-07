@@ -18,10 +18,9 @@
     <meta property="og:image:alt" content="Sniper Tubeless Vulcanizing Shop logo">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sniper Tubeless Vulcanizing Shop | Kalibo, Aklan">
-    <meta name="twitter:description" content="Tire repair, tire shop near me, tires, replacement, rotation and home or road service in Kalibo, Aklan. Serving motorists since October 2015.">
+    <meta name="twitter:description" content="Tire repair, replacement, rotation and home or road service in Kalibo, Aklan. Serving motorists since October 2015.">
     <meta name="twitter:image" content="https://snipertubelessvulcanizing.vercel.app/assets/images/og-image.jpg">
-    <meta name="keywords" content="vulcanizing shop Kalibo, tire repair Kalibo, tire replacement Kalibo, tubeless vulcanizing Aklan, tire rotation Kalibo, motorcycle tires Kalibo, car tires Kalibo, roadside tire assistance Kalibo, tire repair Aklan">
-    <link rel="icon" href="assets/images/sniper-logo.png">
+    <meta name="keywords" content="vulcanizing Kalibo, tire repair Kalibo Aklan, tubeless vulcanizing, tire replacement Kalibo, tire rotation Aklan">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -48,12 +47,6 @@
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/magic.css">
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KZ3SFPCB"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
   </head>
   <body class="font-body text-ink bg-white antialiased">
     <a href="#home" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] bg-race text-white px-4 py-2">Skip to content</a>
@@ -117,6 +110,7 @@
     </header>
     <main>
       <section id="home" class="hero relative min-h-screen flex items-center pt-16 overflow-hidden text-white">
+        <canvas id="hero-fx" class="hero-fx" aria-hidden="true"></canvas>
         <svg class="hero-tire" viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="200" cy="200" r="190" fill="#1C1C1C" stroke="#2a2a2a" stroke-width="6" />
           <circle cx="200" cy="200" r="140" fill="none" stroke="#333" stroke-width="3" stroke-dasharray="14 10" />
@@ -179,7 +173,6 @@
       </section>
       <section id="about" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
-
           <!-- Photo carousel -->
           <div class="about-carousel reveal relative overflow-hidden bg-ink aspect-[4/3]" role="region" aria-roledescription="carousel" aria-label="Photos of Sniper Tubeless Vulcanizing Shop">
             <div class="about-track">
@@ -196,27 +189,33 @@
                 <img src="assets/images/about/about-tire-service4.jpg" alt="Tire repair and replacement at Sniper Tubeless Vulcanizing Shop in Kalibo, Aklan" loading="lazy" width="800" height="600" onerror="aboutImgFallback(this)">
               </figure>
             </div>
-
             <span class="absolute bottom-0 left-0 z-10 bg-race text-white font-display font-bold tracking-wide px-4 py-2">ESTABLISHED OCTOBER 2015</span>
-
-            <button type="button" class="about-nav about-prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
-            <button type="button" class="about-nav about-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+            <button type="button" class="about-nav about-prev" aria-label="Previous photo">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="about-nav about-next" aria-label="Next photo">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
             <div class="about-dots" role="group" aria-label="Choose photo"></div>
           </div>
-
           <!-- Text -->
           <div class="reveal">
             <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase leading-none">Keeping Kalibo Moving Since 2015</h2>
             <p class="mt-6 text-lg text-char/80 leading-relaxed">Established in October 2015, Sniper Tubeless Vulcanizing Shop provides tire repair, tire replacement, tire rotation, and home and road service for motorists in Kalibo, Aklan.</p>
             <p class="mt-4 text-lg text-char/80 leading-relaxed">We understand the importance of dependable tires for everyday driving. Whether you need help with a damaged tire, a replacement, or tire service at your location, our goal is to provide practical solutions that help you get back on the road with confidence.</p>
             <ul class="mt-6 space-y-2 font-semibold">
-              <li><i class="fa-solid fa-check text-race mr-2"></i>Locally owned in Kalibo, Aklan</li>
-              <li><i class="fa-solid fa-check text-race mr-2"></i>Repair, replacement and rotation</li>
-              <li><i class="fa-solid fa-check text-race mr-2"></i>Home and road service inquiries welcome</li>
+              <li>
+                <i class="fa-solid fa-check text-race mr-2"></i>Locally owned in Kalibo, Aklan
+              </li>
+              <li>
+                <i class="fa-solid fa-check text-race mr-2"></i>Repair, replacement and rotation
+              </li>
+              <li>
+                <i class="fa-solid fa-check text-race mr-2"></i>Home and road service inquiries welcome
+              </li>
             </ul>
             <a href="#services" class="btn-red inline-block mt-8 px-8 py-4">VIEW OUR SERVICES</a>
           </div>
-
         </div>
       </section>
       <section id="brands" class="py-20 bg-ink text-white">
@@ -407,9 +406,6 @@
                 <i class="fa-solid fa-diamond-turn-right mr-2"></i>GET DIRECTIONS </a>
             </div>
             <p id="config-note" hidden class="mt-4 text-sm text-char/60">Call, message and directions buttons appear once the shop's details are added in assets/js/script.js.</p>
-            <div class="mt-6 aspect-[4/3] sm:aspect-video w-full overflow-hidden bg-ink border-l-4 border-race shadow-sm">
-              <iframe title="Map showing the location of Sniper Tubeless Vulcanizing Shop in Kalibo, Aklan" src="https://www.google.com/maps?q=11.7037896,122.368208&z=17&output=embed" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            </div>
           </div>
           <form id="inquiry-form" class="reveal bg-white p-6 sm:p-8 shadow-sm" novalidate aria-labelledby="form-title">
             <h3 id="form-title" class="font-display text-3xl font-bold uppercase">Send an inquiry</h3>
@@ -537,5 +533,6 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="assets/js/script.js"></script>
     <script src="assets/js/magic.js"></script>
+    <script src="assets/js/hero-fx.js"></script>
   </body>
 </html>
