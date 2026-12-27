@@ -291,7 +291,7 @@
             <article class="service-card reveal">
               <i class="fa-solid fa-truck-fast icon"></i>
               <h3>Home and Road Service</h3>
-              <p>Need tire assistance at home or on the road? Contact us to ask about service availability at your location.</p>
+              <p>Need tire assistance at home or on the road? We provide on-site tire assistance within Kalibo, Aklan. Contact us to ask about service availability at your location.</p>
               <a href="#contact" class="inquire btn-red" data-service="Home and Road Service">REQUEST ROAD ASSISTANCE</a>
             </article>
             <article class="service-card reveal">
@@ -438,7 +438,7 @@
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 allowfullscreen></iframe>
-            </div>
+            </div>  
             
             <div class="mt-6 flex flex-col sm:flex-row gap-3">
               <a data-action="call" hidden class="btn-red px-6 py-3 text-center">
@@ -448,11 +448,29 @@
               <a data-action="directions" hidden target="_blank" rel="noopener" class="btn-outline-dark px-6 py-3 text-center">
                 <i class="fa-solid fa-diamond-turn-right mr-2"></i>GET DIRECTIONS </a>
             </div>
-
             
           </div>
+
           <form id="inquiry-form" class="reveal bg-white p-6 sm:p-8 shadow-sm" novalidate aria-labelledby="form-title">
             <h3 id="form-title" class="font-display text-3xl font-bold uppercase">Send an inquiry</h3>
+            <small>📍 Serving Kalibo, Aklan | Home & Road Service Available Within Kalibo Only</small>
+            <div class="mb-6 mt-2 p-4 rounded-xl border border-yellow-500/30 bg-yellow-500/10">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot text-yellow-500 text-lg mt-1"></i>
+                <div>
+                  <h4 class="font-bold text-sm">
+                    Home and Road Service Coverage
+                  </h4>
+                  <p class="text-sm text-metal mt-1 leading-relaxed">
+                    Need tire assistance at your location?
+                    Our home and roadside services are currently available
+                    within <strong>Kalibo, Aklan only.</strong>
+                    Please provide your complete location when submitting
+                    an inquiry. All service requests are subject to availability.
+                  </p>
+                </div>
+              </div>
+            </div>
             <div class="mt-5 space-y-4">
               <div>
                 <label for="f-name" class="lbl">Full name</label>
@@ -480,10 +498,25 @@
                 </select>
                 <p id="e-service" class="err" role="alert"></p>
               </div>
-              <div>
-                <label for="f-location" class="lbl">Current location</label>
-                <input id="f-location" name="location" type="text" required class="fld" aria-describedby="e-location">
-                <p id="e-location" class="err" role="alert"></p>
+             <div id="service-location-group" class="hidden">
+                <label for="f-location" class="block text-sm font-semibold mb-2">
+                  Service Location <span class="text-red-500">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="f-location"
+                  name="location"
+                  class="fld"
+                  placeholder="Enter your complete address or current location"
+                  aria-describedby="location-note e-location"
+                >
+
+                <p id="location-note" class="text-xs text-metal mt-2">
+                  Roadside and home service is currently available within Kalibo, Aklan only.
+                </p>
+
+                <p id="e-location" class="text-xs text-red-500 mt-1" aria-live="polite"></p>
               </div>
               <div>
                 <label for="f-message" class="lbl">Message or description of the problem</label>

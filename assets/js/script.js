@@ -27,6 +27,25 @@ document.querySelectorAll('.inquire').forEach(button => {
   });
 });
 
+const serviceSelect = document.getElementById('f-service');
+const locationGroup = document.getElementById('service-location-group');
+const locationInput = document.getElementById('f-location');
+
+function toggleLocationField() {
+  const requiresLocation = serviceSelect.value === 'Home and Road Service';
+
+  locationGroup.classList.toggle('hidden', !requiresLocation);
+  locationInput.required = requiresLocation;
+
+  if (!requiresLocation) {
+    locationInput.value = '';
+  }
+}
+
+serviceSelect.addEventListener('change', toggleLocationField);
+
+toggleLocationField();
+
 
 $(function() {
 	const $nav = $('#navbar'),
