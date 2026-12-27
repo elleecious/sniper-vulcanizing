@@ -16,6 +16,17 @@ window.aboutImgFallback = img => {
   img.replaceWith(d);
 };
 
+document.querySelectorAll('.inquire').forEach(button => {
+  button.addEventListener('click', () => {
+    const service = button.dataset.service;
+    const serviceSelect = document.getElementById('f-service');
+
+    if (serviceSelect && service) {
+      serviceSelect.value = service;
+    }
+  });
+});
+
 
 $(function() {
 	const $nav = $('#navbar'),
