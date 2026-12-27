@@ -30,15 +30,26 @@ document.querySelectorAll('.inquire').forEach(button => {
 const serviceSelect = document.getElementById('f-service');
 const locationGroup = document.getElementById('service-location-group');
 const locationInput = document.getElementById('f-location');
+const coverageNotice = document.getElementById('home_road_service_coverage');
 
 function toggleLocationField() {
+  if (!serviceSelect || !locationGroup || !locationInput || !coverageNotice) {
+    return;
+  }
+
   const requiresLocation = serviceSelect.value === 'Home and Road Service';
 
   locationGroup.classList.toggle('hidden', !requiresLocation);
+  coverageNotice.classList.toggle('hidden', !requiresLocation);
+
   locationInput.required = requiresLocation;
 
   if (!requiresLocation) {
     locationInput.value = '';
+    locationInput.setAttribute('aria-invalid', 'false');
+
+    const locationError = document.getElementById('e-location');
+    if (locationError) locationError.textContent = '';
   }
 }
 
